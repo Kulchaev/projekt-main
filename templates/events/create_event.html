@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Создать событие — Event List{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6 form-container">
+        <h2><i class="bi bi-plus-circle"></i> Создать событие</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Создать</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

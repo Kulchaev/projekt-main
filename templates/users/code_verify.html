@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Введите код подтверждения{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header text-center bg-primary text-white">
+                <h3><i class="bi bi-shield-lock"></i> Введите код подтверждения</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Мы отправили код на <strong>{{ email }}</strong>. Введите его ниже.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.code.id_for_label }}" class="form-label">Код подтверждения</label>
+                        {{ form.code }}
+                        {% if form.code.errors %}
+                            <div class="text-danger">{{ form.code.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Подтвердить</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <small>Не получили код? <a href="{% url 'users:email_login' %}">Отправить ещё раз</a>.</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

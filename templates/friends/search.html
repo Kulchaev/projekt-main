@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск друзей — Event List{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4><i class="bi bi-search"></i> Поиск друзей</h4>
+            </div>
+            <div class="card-body">
+                <form method="get" class="mb-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="q" value="{{ query|default:'' }}" placeholder="Введите имя пользователя или email...">
+                        <button class="btn btn-brown" type="submit">Найти</button>
+                    </div>
+                </form>
+
+                {% if users %}
+                    <h5>Результаты поиска:</h5>
+                    {% for user in users %}
+                        <div class="card mb-3">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <img src="https://ui-avatars.com/api/?name={{ user.username|urlencode }}&background=0D8ABC&color=fff" class="rounded-circle" width="40" height="40" alt="Avatar">
+                                    <span class="ms-2">{{ user.username }} ({{ user.email }})</span>
+                                </div>
+                                <a href="{% url 'friends:send_request' user.id %}" class="btn btn-sm btn-outline-brown">Добавить в друзья</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% elif query %}
+                    <p>Пользователи не найдены.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-brown {
+        background-color: #8B4513;
+        border-color: #8B4513;
+        color: white;
+    }
+
+    .btn-brown:hover {
+        background-color: #6b3a0f;
+        border-color: #6b3a0f;
+    }
+
+    .btn-outline-brown {
+        color: #8B4513;
+        border-color: #8B4513;
+    }
+
+    .btn-outline-brown:hover {
+        background-color: #8B4513;
+        border-color: #8B4513;
+        color: white;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,120 @@
+/* Глобальные стили */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Навигация */
+.navbar {
+    background-color: #8B4513 !important; /* Коричневый */
+}
+
+.navbar-brand, .navbar-nav .nav-link {
+    color: white !important;
+}
+
+/* Карточки событий */
+.event-card {
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.event-card .card-body {
+    padding: 1rem;
+}
+
+.event-card .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.event-card .card-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.event-card small.text-muted {
+    font-size: 0.8rem;
+}
+
+/* Адаптивность */
+@media (max-width: 576px) {
+    .event-card .card-body {
+        padding: 0.75rem;
+    }
+
+    .event-card .card-title {
+        font-size: 1.1rem;
+    }
+
+    .event-card .card-text {
+        font-size: 0.85rem;
+    }
+}
+
+/* Форма создания события */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Адаптивная навигация */
+.navbar-brand {
+    font-size: 1.25rem;
+}
+
+.navbar-nav .nav-link {
+    font-size: 1rem;
+}
+
+@media (max-width: 992px) {
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 0.9rem;
+    }
+}
+
+/* Формы */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-header {
+    border-bottom: none;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.card-footer {
+    border-top: none;
+    border-radius: 0 0 10px 10px !important;
+}
+
+.btn {
+    border-radius: 50px;
+}
+
+.form-control {
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+}
+
+.btn-primary {
+    background-color: #8B4513; /* Коричневый */
+    border-color: #8B4513; /* Коричневый */
+}
+
+.btn-primary:hover {
+    background-color: #6b3a0f; /* Темнее коричневого */
+    border-color: #6b3a0f; /* Темнее коричневого */
+}
+
+.alert {
+    border-radius: 10px;
+}

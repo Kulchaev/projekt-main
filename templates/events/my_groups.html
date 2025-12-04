@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Мои группы — Event List{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2>Мои группы</h2>
+        {% if groups %}
+            {% for group in groups %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ group.name }}</h5>
+                        <p class="card-text">{{ group.description }}</p>
+                        <a href="{% url 'events:group_events' group.id %}" class="btn btn-primary">События группы</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>У вас пока нет групп.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
